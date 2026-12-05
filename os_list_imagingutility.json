@@ -1,0 +1,19 @@
+{
+  "os_list": [
+    {
+      "name": "Mini Pupper 4+ (ROS 2 Jazzy)",
+      "description": "For the Mini Pupper 4+: ROS 2 Jazzy and the robot's navigation stack. Built from Ubuntu Server 24.04 LTS packages; not endorsed by Canonical.",
+      "icon": "https://raw.githubusercontent.com/ugsfume/mini-pupper-4-pi-image/main/icon.png",
+      "url": "https://github.com/ugsfume/mini-pupper-4-pi-image/releases/download/v1/minipupper4-ros2-jazzy-v1-d5cefa0.img.xz",
+      "extract_size": 7548063744,
+      "extract_sha256": "c529ccca229e87e735e547ba887c1dfa6b92c923339ecb58608600be71b4281a",
+      "image_download_size": 1528228644,
+      "image_download_sha256": "05a6416c90f382e2148fd05b64c7ad3898773da8a6557cb1a4ad0d66306629de",
+      "release_date": "2026-12-05",
+      "init_format": "cloudinit",
+      "devices": [
+        "pi5-64bit"
+      ]
+    }
+  ]
+}
