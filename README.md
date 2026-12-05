@@ -22,25 +22,27 @@ code runs in simulation, so you can try everything on your computer first.
 
 ## 1. Download and check
 
-From [Releases](../../releases), download `minipupper4-ros2-jazzy-<version>.img.xz` and its `.sha256` file. On Linux or
-macOS you can check the download:
+From [Releases](../../releases), download the `.img.xz` file and the `.sha256` file of the latest release. To check the
+download, run this in the folder you downloaded to, with the release's exact file name (on macOS use
+`shasum -a 256 -c --ignore-missing` instead); it should print `... .img.xz: OK`:
 
 ```bash
-sha256sum -c --ignore-missing minipupper4-ros2-jazzy-<version>.sha256
+sha256sum -c --ignore-missing minipupper4-ros2-jazzy-v1-d5cefa0.sha256
 ```
 
 ## 2. Flash the card
 
 Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) or any image writer (balenaEtcher, `dd`).
 
-In Raspberry Pi Imager, choose **Use custom** and pick the `.img.xz` file. When it offers OS customisation, answer **No**:
-you'll set your Wi-Fi in the next step instead.
+In Raspberry Pi Imager, choose **Raspberry Pi 5** as the device, then **Use custom** and pick the `.img.xz` file. When it
+offers OS customisation, answer **No**: you'll set your Wi-Fi in the next step instead. Writing erases the card.
 
 ## 3. Give it your Wi-Fi
 
 After flashing, take the card out and put it back in: a drive called `system-boot` appears. Open the file
 `network-config` in a text editor and replace its contents with this, using your own network's name and password
-(keep the quotes and the indentation):
+(keep the quotes around both, and indent with spaces). Do this before the robot's first boot: the file is read only
+then, so if the robot never joins your network, flash the card again and recheck the name and password.
 
 ```yaml
 network:
@@ -95,7 +97,7 @@ It asks you to press Enter, reads the zero positions, adapts the walking and get
 PASS, WARN or FAIL for each check. The result is saved in `~/.config/mini_pupper_4/policies/`, and the start uses it
 from then on. A FAIL on a joint's range means that leg is mounted far from where the policy was trained: the robot
 may still walk, but read `report.md` there, and consider remounting that leg or redoing MangDang's servo calibration,
-then run the command again with `FORCE=1`.
+then run the command again with `FORCE=1` in front: `FORCE=1 bash ~/mp4-workshop/src/mini_pupper_4_bringup/scripts/calibrate_robot.sh`.
 
 ## 7. Start it
 
