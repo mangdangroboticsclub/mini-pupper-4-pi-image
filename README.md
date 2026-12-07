@@ -4,8 +4,8 @@ A ready-to-flash Raspberry Pi image for the **Mini Pupper 4+**. It carries ROS 2
 stack, built and ready: the servo driver, the learned walking policy, odometry, SLAM and Nav2 navigation. Flash it,
 give it your Wi-Fi, calibrate your robot once, and it walks to goals you send.
 
-The code on the image is the `mujoco-simulation` branch of
-[SiIverHusky/mp4-workshop](https://github.com/SiIverHusky/mp4-workshop); each release names its exact commit. The same
+The code on the image comes from
+[mangdangroboticsclub/mini-pupper-4-ros](https://github.com/mangdangroboticsclub/mini-pupper-4-ros); each release names its exact commit. The same
 code runs in simulation, so you can try everything on your computer first.
 
 > This image is built from Ubuntu Server 24.04 LTS packages. It is not made or endorsed by Canonical.
@@ -17,7 +17,7 @@ code runs in simulation, so you can try everything on your computer first.
 - A computer on the same Wi-Fi network as the robot (the robot needs a 2.4 or 5 GHz network with a password; networks
   with a login page don't work).
 - The servo board's firmware: use the latest release from MangDang
-  ([mini_pupper_4_mcu releases](https://github.com/mangdangroboticsclub/mini_pupper_4_mcu/releases)) and its flashing
+  ([mini-pupper-4-mcu releases](https://github.com/mangdangroboticsclub/mini-pupper-4-mcu/releases)) and its flashing
   guide. Each release of this image says which firmware it was tested with.
 
 ## 1. Download and check
@@ -112,11 +112,11 @@ bash ~/mp4-workshop/src/mini_pupper_4_bringup/scripts/start_robot.sh
 The start checks the robot, brings up the sensors, SLAM and Nav2 with the legs not yet armed, then asks you to keep
 your hands off and press Enter. Once it says `ready for goals`, type a goal as `x y` in metres (x ahead, y to the left;
 an empty Enter ends the run), or send goals from a
-laptop: in the [Mini Pupper workshop image](https://github.com/users/ugsfume/packages/container/package/mini-pupper-ros-workshop),
+laptop: in the [Mini Pupper 4 ROS workstation image](https://github.com/orgs/mangdangroboticsclub/packages/container/package/mini-pupper-4-ros-workstation),
 `robot_link <the robot's address>` shows the robot live in RViz, and **2D Goal Pose** sends it a goal. `Ctrl-C` stops it; the robot then lies limp until you press Enter, and stands itself up
 about 2 seconds later. If the start fails with `Nav2 did not come up`, one cause is a loose lidar cable (the lidar spins
 but sends nothing): switch the robot off and reseat it. The full list of options is at the top of `start_robot.sh` and in the
-[bringup package's README](https://github.com/SiIverHusky/mp4-workshop/tree/mujoco-simulation/src/mini_pupper_4_bringup).
+[bringup package's README](https://github.com/mangdangroboticsclub/mini-pupper-4-ros/tree/main/src/mini_pupper_4_bringup).
 
 Servos warm up as the robot walks. If the start reports a servo at 60 °C or more, let the robot rest (limp or switched
 off) for 10 minutes.
@@ -130,7 +130,7 @@ MangDang's phone app does the same. (Anyone on the same network can send that sh
 
 - **Updates:** Ubuntu's automatic updates are off, so that an update never takes the Pi's processor in the middle of a
   walk. Update by hand now and then: `sudo apt update && sudo apt upgrade`.
-- **Updating the robot code:** `cd ~/mp4-workshop && git pull`, then
+- **Updating the robot code:** `cd ~/mp4-workshop && git pull --ff-only origin main`, then
   `bash src/mini_pupper_4_bringup/scripts/install_robot.sh`, or flash a newer release.
 - **Keep the user name `ubuntu`:** the robot's code lives in that user's home folder.
 - **Firmware for hardware a Raspberry Pi can't have** (graphics and network cards for desktops and servers) is left
