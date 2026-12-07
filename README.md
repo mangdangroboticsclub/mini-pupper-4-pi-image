@@ -81,7 +81,7 @@ commands. Pick one (here 21) and save it:
 echo 'export ROS_DOMAIN_ID=21' >> ~/.mp4_env
 ```
 
-Use the same number on any computer that talks to this robot.
+A computer that runs ROS 2 itself needs the same number to see this robot; `robot_link` (below) doesn't.
 
 ## 6. Calibrate your robot (once)
 
@@ -110,10 +110,12 @@ bash ~/mp4-workshop/src/mini_pupper_4_bringup/scripts/start_robot.sh
 ```
 
 The start checks the robot, brings up the sensors, SLAM and Nav2 with the legs not yet armed, then asks you to keep
-your hands off and press Enter. Then type goals as `x,y` in metres (x ahead, y to the left), or send them from a
+your hands off and press Enter. Once it says `ready for goals`, type a goal as `x y` in metres (x ahead, y to the left;
+an empty Enter ends the run), or send goals from a
 laptop: in the [Mini Pupper workshop image](https://github.com/users/ugsfume/packages/container/package/mini-pupper-ros-workshop),
 `robot_link <the robot's address>` shows the robot live in RViz, and **2D Goal Pose** sends it a goal. `Ctrl-C` stops it; the robot then lies limp until you press Enter, and stands itself up
-about 2 seconds later. The full list of options is at the top of `start_robot.sh` and in the
+about 2 seconds later. If the start stops because the lidar sends no data, switch the robot off and reseat the lidar's
+cable. The full list of options is at the top of `start_robot.sh` and in the
 [bringup package's README](https://github.com/SiIverHusky/mp4-workshop/tree/mujoco-simulation/src/mini_pupper_4_bringup).
 
 Servos warm up as the robot walks. If the start reports a servo at 60 °C or more, let the robot rest (limp or switched
