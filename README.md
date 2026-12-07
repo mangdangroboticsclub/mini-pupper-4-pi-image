@@ -137,5 +137,4 @@ MangDang's phone app does the same. (Anyone on the same network can send that sh
 
 Our code is under the Apache License 2.0 (see the repository linked above). The image also contains Ubuntu and ROS 2
 packages under their own licences; their copyright files are in `/usr/share/doc/` on the image, and each release lists
-every package and version. For the source code of the GPL-licensed software on the image, open an issue in this
-repository; we'll provide it for three years after the release.
+every package and version.
