@@ -27,7 +27,7 @@ download, run this in the folder you downloaded to, with the release's exact fil
 `shasum -a 256 -c --ignore-missing` instead); it should print `... .img.xz: OK`:
 
 ```bash
-sha256sum -c --ignore-missing minipupper4-ros2-jazzy-v1-d5cefa0.sha256
+sha256sum -c --ignore-missing minipupper4-ros2-jazzy-v2-5bffcc1.sha256
 ```
 
 ## 2. Flash the card
@@ -110,8 +110,9 @@ bash ~/mp4-workshop/src/mini_pupper_4_bringup/scripts/start_robot.sh
 ```
 
 The start checks the robot, brings up the sensors, SLAM and Nav2 with the legs not yet armed, then asks you to keep
-your hands off and press Enter. Then type goals as `x,y` in metres (x ahead, y to the left), or send them from RViz on
-a computer with ROS 2 Jazzy. `Ctrl-C` stops it; the robot then lies limp until you press Enter, and stands itself up
+your hands off and press Enter. Then type goals as `x,y` in metres (x ahead, y to the left), or send them from a
+laptop: in the [Mini Pupper workshop image](https://github.com/users/ugsfume/packages/container/package/mini-pupper-ros-workshop),
+`robot_link <the robot's address>` shows the robot live in RViz, and **2D Goal Pose** sends it a goal. `Ctrl-C` stops it; the robot then lies limp until you press Enter, and stands itself up
 about 2 seconds later. The full list of options is at the top of `start_robot.sh` and in the
 [bringup package's README](https://github.com/SiIverHusky/mp4-workshop/tree/mujoco-simulation/src/mini_pupper_4_bringup).
 
