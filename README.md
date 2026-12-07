@@ -75,7 +75,7 @@ The password is `ubuntu`, and you'll be asked to choose a new one straight away.
 ## 5. Choose the robot's ROS domain
 
 Each robot on a network needs its own ROS domain, a number from 1 to 101, so that robots don't hear each other's
-commands. Pick one (here 21) and save it:
+commands. Pick one that no other robot on your network uses (here 21) and save it:
 
 ```bash
 echo 'export ROS_DOMAIN_ID=21' >> ~/.mp4_env
@@ -114,8 +114,8 @@ your hands off and press Enter. Once it says `ready for goals`, type a goal as `
 an empty Enter ends the run), or send goals from a
 laptop: in the [Mini Pupper workshop image](https://github.com/users/ugsfume/packages/container/package/mini-pupper-ros-workshop),
 `robot_link <the robot's address>` shows the robot live in RViz, and **2D Goal Pose** sends it a goal. `Ctrl-C` stops it; the robot then lies limp until you press Enter, and stands itself up
-about 2 seconds later. If the start stops because the lidar sends no data, switch the robot off and reseat the lidar's
-cable. The full list of options is at the top of `start_robot.sh` and in the
+about 2 seconds later. If the start fails with `Nav2 did not come up`, one cause is a loose lidar cable (the lidar spins
+but sends nothing): switch the robot off and reseat it. The full list of options is at the top of `start_robot.sh` and in the
 [bringup package's README](https://github.com/SiIverHusky/mp4-workshop/tree/mujoco-simulation/src/mini_pupper_4_bringup).
 
 Servos warm up as the robot walks. If the start reports a servo at 60 °C or more, let the robot rest (limp or switched
