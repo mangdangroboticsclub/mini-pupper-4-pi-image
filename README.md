@@ -1,4 +1,4 @@
-# Mini Pupper 4 ROS 2 image
+# Mini Pupper 4+ ROS 2 image
 
 A ready-to-flash Raspberry Pi image for the **Mini Pupper 4+**. It carries ROS 2 Jazzy and the robot's whole autonomy
 stack, built and ready: the servo driver, the learned walking policy, odometry, SLAM and Nav2 navigation. Flash it,
