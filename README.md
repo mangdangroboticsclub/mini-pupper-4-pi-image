@@ -27,7 +27,7 @@ download, run this in the folder you downloaded to, with the release's exact fil
 `shasum -a 256 -c --ignore-missing` instead); it should print `... .img.xz: OK`:
 
 ```bash
-sha256sum -c --ignore-missing minipupper4-ros2-jazzy-v2-5bffcc1.sha256
+sha256sum -c --ignore-missing minipupper4-ros2-jazzy-v3-c0e2930.sha256
 ```
 
 ## 2. Flash the card

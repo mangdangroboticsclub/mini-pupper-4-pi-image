@@ -4,12 +4,12 @@
       "name": "Mini Pupper 4+ (ROS 2 Jazzy)",
       "description": "For the Mini Pupper 4+: ROS 2 Jazzy and the robot's navigation stack. Built from Ubuntu Server 24.04 LTS packages; not endorsed by Canonical.",
       "icon": "https://raw.githubusercontent.com/mangdangroboticsclub/mini-pupper-4-pi-image/main/icon.png",
-      "url": "https://github.com/mangdangroboticsclub/mini-pupper-4-pi-image/releases/download/v2/minipupper4-ros2-jazzy-v2-5bffcc1.img.xz",
+      "url": "https://github.com/mangdangroboticsclub/mini-pupper-4-pi-image/releases/download/v3/minipupper4-ros2-jazzy-v3-c0e2930.img.xz",
       "extract_size": 7567421440,
-      "extract_sha256": "c56a147c796a46232d01e4e951e7034f5c4b9917884370bed8d9f1ab982cc9eb",
-      "image_download_size": 1530487436,
-      "image_download_sha256": "06e8d668835ab09a0b63cd53d3882939a4191aed969169557eaebb0d24a19649",
-      "release_date": "2026-12-07",
+      "extract_sha256": "5fa655e1d9831e2e4312814be9f4a6f35489f7e55de65be8452520eb2caf8327",
+      "image_download_size": 1531166224,
+      "image_download_sha256": "672e71aed659baf5df759ebb13588dd175def697f091d124c7bae7381be1ced2",
+      "release_date": "2026-12-08",
       "init_format": "cloudinit",
       "devices": [
         "pi5-64bit"
