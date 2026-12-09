@@ -41,8 +41,8 @@ offers OS customisation, answer **No**: you'll set your Wi-Fi in the next step i
 
 After flashing, take the card out and put it back in: a drive called `system-boot` appears. Open the file
 `network-config` in a text editor and replace its contents with this, using your own network's name and password
-(keep the quotes around both, and indent with spaces). Do this before the robot's first boot: the file is read only
-then, so if the robot never joins your network, flash the card again and recheck the name and password.
+(keep the quotes around both, and indent with spaces). Do this before the robot's first boot: the robot reads the file
+only then.
 
 ```yaml
 network:
@@ -56,6 +56,16 @@ network:
           password: "YOUR-WIFI-PASSWORD"
 ```
 
+For example, for a network called `Home WiFi` with the password `my secret password`, the last two lines become:
+
+```yaml
+        "Home WiFi":
+          password: "my secret password"
+```
+
+Only the words inside the quotes change: the name stays on its own line, ending with a colon, and the password goes on
+the line below it.
+
 Save, eject the card, and put it in the robot's Raspberry Pi.
 
 ## 4. First boot
@@ -67,8 +77,13 @@ its own keys. When it is ready, the robot's screen shows the Pi's IP address. Lo
 ssh ubuntu@<the IP address>
 ```
 
-The password is `ubuntu`, and you'll be asked to choose a new one straight away. If no address appears, try
-`ssh ubuntu@minipupper.local`, or look for a device called `minipupper` in your router's list.
+The password is `ubuntu`, and you'll be asked to choose a new one straight away.
+
+**If no address appears** after a couple of minutes, try `ssh ubuntu@minipupper.local`, or look for a device called
+`minipupper` in your router's list. If the robot isn't there either, it most likely couldn't read `network-config`: a
+line in the wrong place or a missing quote is enough, and the robot simply stays off the network. It reads that file
+only on its very first boot, so correcting the file afterwards changes nothing. Flash the card again, edit
+`network-config` as in step 3, compare it with the example there, and boot again.
 
 `cat /etc/minipupper-image` tells you which release and code commit you have.
 
