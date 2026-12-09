@@ -131,7 +131,8 @@ MangDang's phone app does the same. (Anyone on the same network can send that sh
 - **Updates:** Ubuntu's automatic updates are off, so that an update never takes the Pi's processor in the middle of a
   walk. Update by hand now and then: `sudo apt update && sudo apt upgrade`.
 - **Updating the robot code:** `cd ~/mp4-workshop && git pull --ff-only origin main`, then
-  `bash src/mini_pupper_4_bringup/scripts/install_robot.sh`, or flash a newer release.
+  `bash src/mini_pupper_4_bringup/scripts/install_robot.sh`, or flash a newer release. Laptops that watch the robot with
+  `robot_link` should then pull the newest workstation image too, or RViz may not draw the robot properly.
 - **Keep the user name `ubuntu`:** the robot's code lives in that user's home folder.
 - **Firmware for hardware a Raspberry Pi can't have** (graphics and network cards for desktops and servers) is left
   out to keep the download small; USB Wi-Fi and Bluetooth adapters keep theirs.
