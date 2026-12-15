@@ -1,6 +1,6 @@
-# Mini Pupper 4+ ROS 2 image
+# Mini Pupper 4P ROS 2 image
 
-A ready-to-flash Raspberry Pi image for the **Mini Pupper 4+**. It carries ROS 2 Jazzy and the robot's whole autonomy
+A ready-to-flash Raspberry Pi image for the **Mini Pupper 4P**. It carries ROS 2 Jazzy and the robot's whole autonomy
 stack, built and ready: the servo driver, the learned walking policy, odometry, SLAM and Nav2 navigation. Flash it,
 give it your Wi-Fi, calibrate your robot once, and it walks to goals you send.
 
@@ -12,7 +12,7 @@ code runs in simulation, so you can try everything on your computer first.
 
 ## What you need
 
-- A Mini Pupper 4+ with its lidar, and a charged battery.
+- A Mini Pupper 4P with its lidar, and a charged battery.
 - A microSD card of 16 GB or more, and a card reader.
 - A computer on the same Wi-Fi network as the robot (the robot needs a 2.4 or 5 GHz network with a password; networks
   with a login page don't work).
